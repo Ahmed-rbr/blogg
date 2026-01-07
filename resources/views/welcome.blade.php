@@ -9,8 +9,11 @@
         @forelse ($blogs as $blog)
             <div class="flex flex-col gap-3 border rounded-lg p-4 shadow">
                 <img src="{{ $blog->pic }}" alt="{{ $blog->title }}" class="rounded">
-
-                <h1 class="text-xl font-bold">{{ $blog->title }}</h1>
+<div class="flex items-center justify-between">       
+    
+    <a href="{{ route('blog.show',$blog) }}" class="text-xl hover:underline hover:text-red-500 font-bold">{{ $blog->title }}</a>
+    <span class="text-base text-gray-600">Last update: {{$blog->updated_at->diffForHumans()}}</span>
+</div>
                 <span class="text-sm text-gray-500">{{ $blog->topic }}</span>
                 <p>{{ $blog->content }}</p>
             </div>
@@ -20,6 +23,5 @@
     </div>
 
     <div class="p-6">
-        {{ $blogs->links() }}
     </div>
 </x-app-layout>

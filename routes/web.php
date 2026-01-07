@@ -12,8 +12,13 @@ Route::get('/create','create')->name('blog.create')->middleware('auth');
 Route::post('/','store')->middleware('auth');
 
 
-Route::get('/{blog}/edit')->name('blog.edit')->middleware('auth');
-Route::patch('/{blog}')->name('blog.update')->middleware('auth');
+Route::get('/{blog}/edit','edit')->name('blog.edit')->middleware('auth');
+Route::patch('/{blog}','update')->name('blog.update')->middleware('auth');
+
+
+Route::delete('/{blog}/delete','destroy')->name('blog.destroy')->middleware('auth');
+
+
 Route::get('/{blog}','show')->name('blog.show')->whereNumber('blog');
 
 
